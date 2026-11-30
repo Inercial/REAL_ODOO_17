@@ -82,9 +82,18 @@
             <th class="text-center" t-if="o.move_type in ['out_invoice', 'out_refund']">
                 <span>DESECHO</span>
             </th>
+            <th class="text-center" t-if="o.move_type in ['out_invoice', 'out_refund']">
+                <!-- <span>En proceso de Liberación</span> -->
+                <!-- <span>EN PROCESO DE LIBERACIÓN</span> -->
+                <span>EN PROCESO<br/>DE LIBERACIÓN</span>
+                <!-- <span>EN PDL</span> -->
+            </th>
         </xpath>
 
         <xpath expr="//td[@name='td_tons']" position="after">
+            <td class="text-center">
+                <span t-esc="'    '" />
+            </td>
             <td class="text-center">
                 <span t-esc="'    '" />
             </td>
