@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_sale_custom" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.sale.custom</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="sale.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='sale_management']" position="inside">
+                <block title="Order Limits" name="sale_order_limit_block">
+                    <setting id="sale_order_order_limit_setting" string="Enable Order Limits" help="Enforces minimum tonnage and amount restrictions on sales orders">
+                        <field name="sale_order_order_limit"/>
+                        <div class="content-group mt16">
+                            <div class="row mt8">
+                                <label for="sale_order_tons_limit" string="Minimum Tonnage" class="col-lg-4 o_light_label"/>
+                                <field name="sale_order_tons_limit" readonly="not sale_order_order_limit"/>
+                            </div>
+                            <div class="row mt8">
+                                <label for="sale_order_import_limit" string="Minimum Amount" class="col-lg-4 o_light_label"/>
+                                <field name="sale_order_import_limit" readonly="not sale_order_order_limit"/>
+                            </div>
+                        </div>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

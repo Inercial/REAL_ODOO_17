@@ -58,6 +58,7 @@
         "security/ir_rule_data.xml",
         "security/ir_ui_menu.xml",
         "security/res_user_roles_data.xml",
+        "views/res_config_settings_views.xml",
         "views/account_move_line.xml",
         "views/account_move_view.xml",
         "views/account_payment_view.xml",
