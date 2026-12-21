@@ -97,7 +97,28 @@ class SaleOrder(models.Model):
             return self.env["ir.actions.actions"]._for_xml_id("sale_loyalty.sale_loyalty_reward_wizard_action")
         return super().action_open_reward_wizard()
 
+    def order_limit_check(self):
+        if (limits := self.env["res.config.settings"].sudo().sale_order_get_limit_values()) and\
+            not self.partner_id.sale_order_limit_exeption:
+            min_import = limits["import_limit"]
+            min_tons = limits["tons_limit"]
+            if self.amount_total < min_import or self.total_tons_display < min_tons:
+                if not bool(self.env["sale.order"].search([
+                    ("partner_id", "=", self.partner_id.id),
+                    ("state", "=", "sale"),
+                    ("id", "!=", self.id),
+                    ("amount_total", ">=", min_import),
+                    ("total_tons_display", ">=", min_tons),
+                ], limit=1)):
+                    raise UserError(
+                            "This order does not satisfy the minimum requirements, and no active "
+                            "previous order currently fulfills these conditions.\n"
+                            f"• Minimum amount: ${min_import:,.2f}\n"
+                            f"• Minimum tonnage: {min_tons:,.2f}"
+                        )
+
     def confirm_quote(self):
+        self.order_limit_check()
         self._update_programs_and_rewards()
         if len(self._get_claimable_rewards()) >= 1:
             return {

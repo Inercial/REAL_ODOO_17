@@ -130,6 +130,12 @@ class ResPartner(models.Model):
     followup_responsible_id = fields.Many2one(
         groups="account.group_account_readonly,account.group_account_invoice,real.res_users_role_seller"
     )
+    sale_order_limit_exeption = fields.Boolean()
+    is_sale_order_limit_enabled = fields.Boolean(compute='_compute_is_sale_order_limit_enabled')
+
+    def _compute_is_sale_order_limit_enabled(self):
+        self.is_sale_order_limit_enabled = \
+            bool(self.env['ir.config_parameter'].sudo().get_param('sale_order.sale_order_order_limit'))
 
     @api.onchange("company_type")
     def _onchange_company_type(self):
