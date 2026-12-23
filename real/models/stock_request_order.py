@@ -14,6 +14,22 @@ class StockRequest(models.Model):
 class StockRequestOrder(models.Model):
     _inherit = "stock.request.order"
 
+    picking_tons = fields.Float(compute="_compute_picking_tons")
+
+    def _compute_picking_tons(self):
+        """ Se hardcordearon los id 12 y 23 para no depender de los nombres de los campos de
+        tipo de picking ya que estos pueden cambiar y afectar el calculo de toneladas.
+        12 = Muestras
+        23 = Devoluciones
+        """
+        for order in self:
+            tons = {12: 0.0, 23: 0.0}
+            for picking in order.picking_ids:
+                picking_type_id = picking.picking_type_id.id
+                if picking_type_id in tons:
+                    tons[picking_type_id] += picking.tons_display
+            order.picking_tons = tons[12] - tons[23]
+
     def _domain_way_of_shipment(self):
         category = self.env.ref("real.res_partner_category_supplier_freight", False)
         category_id = False
